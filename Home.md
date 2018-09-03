@@ -13,12 +13,12 @@ Develop a book subscription portal (similar to Netflix) which allows end users t
     2. Vue JS 
 
 ## User Stories
-1. Allow subscribed users to read books anytime and anywhere. 
-2. Allow them to manage their subscription like if they want to cancel it or renew it. 
-3. They can also view their profile which will show them how many books they have 
-   read or kept them in their read list. 
-4. Allow them to search books based on different parameters like Genres, Authors,
-   publishers, etc. 
+* Allow subscribed users to read books anytime and anywhere. 
+* Allow them to manage their subscription like if they want to cancel it or renew it. 
+* They can also view their profile which will show them how many books they have 
+  read or kept them in their read list. 
+* Allow them to search books based on different parameters like Genres, Authors,
+  publishers, etc. 
 
 ## Value Proposition
 
