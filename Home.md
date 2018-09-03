@@ -23,3 +23,5 @@ Develop a book subscription portal (similar to Netflix) which allows end users t
 ## Value Proposition
 
 Learn and develop applications using the microservices architecture for distributed systems which can be easily scalable upto any level.
+
+## Napkin Diagram
