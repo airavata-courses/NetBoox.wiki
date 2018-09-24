@@ -4,7 +4,7 @@
 
 1. Clone the branch [Node JS Micro Service](https://github.com/airavata-courses/distributors/tree/5-Microservice-in-Node-JS) onto your local.
 
-2. In the windows terminal navigate to the folder location and run below command to install the required dependencies in the code.  
+2. Open up the windows terminal and navigate to the branch folder location and run below command to install the required dependencies of the code.  
     `npm install`
 
 3. Once the dependencies are installed you can start the service using  
@@ -12,9 +12,9 @@
 
 ### Querying the Micro Service (2 ways to perform this)  
 
-* We query the Micro Service using a special type of application provided by GraphQL developers which as follows:  
+* We query the Micro Service using a special type of application provided by GraphQL developers which is called as:  
 
-  * __Using GraphiQL:__  
+  * __GraphiQL:__  
   1.1 Fire up your browser and type in the URL as `localhost:4000/graphql`  
   1.2 This will open up a web page named as GraphiQL. (This is the github project link for [GraphiQL](https://github.com/graphql/graphiql), you can also use the live demo provided to get hands on with it)  
   1.3 You can use any of the aforementioned queries **individually** to perform the testing of the application.  
@@ -22,8 +22,8 @@
 
 ```
   mutation{
-	addUserProfile (firstName: "Keethi", lastName: "Naredla", email: "knaredla@iu.edu", 
-    phone: "+18123692132", subscriptionValid: true, subscriptionEnds: "September 13, 2018") {
+	addUserProfile (firstName: "Abc", lastName: "Xyz", email: "abc@example.com", 
+    phone: "+19999999999", subscriptionValid: true, subscriptionEnds: "September 13, 2018") {
     _id
     firstName
     lastName
@@ -32,7 +32,7 @@
     subscriptionValid
     subscriptionEnds
     readList
-    msg
+    errorMsg
   }
 }
 ```
@@ -48,7 +48,7 @@ mutation{
     subscriptionValid
     subscriptionEnds
     readList
-    msg
+    errorMsg
   }
 }
 ```
