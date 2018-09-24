@@ -39,7 +39,7 @@
 
 ```
 mutation{
-	updateUserProfile (_id:"5b9f2b8bea3ba19f64317a1b", firstName: "Keerthi", email: "knaredla@iu.edu") {
+	updateUserProfile (_id:"5b9f2b8bea3ba19f64317a1b", firstName: "Pqr", email: "pqr@example.com") {
     _id
     firstName
     lastName
