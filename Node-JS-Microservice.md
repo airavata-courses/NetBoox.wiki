@@ -15,10 +15,10 @@
 * We query the Micro Service using a special type of application provided by GraphQL developers which is called as:  
 
   * __GraphiQL:__  
-  1.1 Fire up your browser and type in the URL as `localhost:4000/graphql`  
-  1.2 This will open up a web page named as GraphiQL. (This is the github project link for [GraphiQL](https://github.com/graphql/graphiql), you can also use the live demo provided to get hands on with it)  
-  1.3 You can use any of the aforementioned queries **individually** to perform the testing of the application.  
-  1.4 Below mentioned are the queries to be used for testing using GraphiQL:  
+    * Fire up your browser and type in the URL as `localhost:4000/graphql`  
+    * This will open up a web page named as GraphiQL. (This is the github project link for [GraphiQL](https://github.com/graphql/graphiql), you can also use the live demo provided to get hands on with it)  
+    * You can use any of the aforementioned queries **individually** to perform the testing of the application.  
+    * Below mentioned are the queries to be used for testing using GraphiQL:  
 
 ```
   mutation{
