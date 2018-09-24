@@ -10,7 +10,7 @@
 3. Once the dependencies are installed you can start the service using  
     `npm start` or `node server.js`
 
-### Querying the Micro Service (2 ways to perform this)  
+### Querying the Micro Service
 
 * We query the Micro Service using a special type of application provided by GraphQL developers which is called as:  
 
