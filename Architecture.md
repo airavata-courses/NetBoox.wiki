@@ -1,0 +1,1 @@
+![Architecture Diagram](https://github.com/airavata-courses/distributors/blob/master/netbux_architecture.png)
