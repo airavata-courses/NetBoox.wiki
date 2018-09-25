@@ -8,9 +8,31 @@
 3. Run the below command to verify if classpath variable is setup correctly.
     `mvn --version` 
 
-4. Setup an authentication profile in maven that can be used whenever maven must make a connection to a remote server.
+4. Create a tomcat user with `manager-gui` and `manager-script` roles.
+    * open `%tomcat_home%/conf/tomcat-users.xml`
+    * under tomcat-users tag, add -
+
+        `<role rolename="manager-gui"/>`
+
+	    `<role rolename="manager-script"/>`
+
+	    `<user username="admin" password="admin" roles="manager-gui,manager-script" />`
+
+
+5. Setup an authentication profile in maven that can be used whenever maven must make a connection to a remote server.
     * open `%maven_home%/conf/setting.xml`
     * Under servers tag, add - 
+
+        `<server>`
+
+		`<id>TomcatServer</id>`
+
+		`<username>admin</username>`
+
+		`<password>admin</password>`
+
+    	`</server>`
+
 
 ## How to Install & Start the service
 
@@ -31,3 +53,4 @@ Using Postman: you can run the following GET Request.
     Content-Type: JSON(application/json)
     URL:          http://localhost:8080/Netbux_Microservice/netbux/getbooks/
     ```
+    
