@@ -33,6 +33,7 @@
 
     	`</server>`
 
+6. Install MongoDB and create a database.
 
 ## How to Install & Start the service
 
