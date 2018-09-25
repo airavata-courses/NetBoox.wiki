@@ -1,3 +1,5 @@
+### Testing services:
+
 Use the below links to test web services. You don't need to set up anything on your local machine, just follow the instructions below.
 
 * Java Jersey:
@@ -21,4 +23,17 @@ Use the below links to test web services. You don't need to set up anything on y
    
     We have configured Jenkins to automatically pull changes from Github upon a push. It clones the latest changes from the repository, installs all dependencies, builds the application and then deploys it. 
 
-_Going to update screenshots in some time_
+### Screenshots of the build:
+Note that builds are started by GitHub push.
+
+* Jersey Build:
+
+   ![Jersey build](https://github.com/airavata-courses/distributors/blob/master/jersey%20build%201.png)
+
+
+   ![Jersey build](https://github.com/airavata-courses/distributors/blob/master/jersey%20build%202.png)
+
+
+* Node.js Build:
+
+    ![nodejs build](https://github.com/airavata-courses/distributors/blob/master/Nodejs%20build.png)
