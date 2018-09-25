@@ -58,4 +58,4 @@ You can also test the service using Eclipse.
 
 Import the project as an `existing maven project`. 
 
-Setup `run configurations` as `maven build` -> `clean install`. Make sure add the project in tomcat.
+Set up `run configurations` as `maven build` -> `clean install`. Make sure add the project in tomcat.
