@@ -1,0 +1,39 @@
+# Steps for testing the Micro Service
+
+### How to Install & Start the service
+
+1. Clone the branch [Python Flask Micro Service](https://github.com/airavata-courses/distributors/tree/8-microservice-flask) onto your local.
+
+2. Open up the windows terminal and navigate to the branch folder location and go to manage_subscriptions folder run below command to install the required dependencies of the code.  
+    `pip install -r requirements.txt`
+
+3. Once the dependencies are installed you can start the service using  
+    `python server.py`
+
+### Querying the Micro Service
+
+* There are two-ways to test this microservice. 
+
+  * 1) Using Postman: you can run the following POST/GET Requests
+```
+Type:         POST
+Content-Type: JSON(application/json)
+URL:          http://127.0.0.1:5000/manage_subscription/add
+BODY:         {"firstname": "keerthi", "lastname": "naredla", "email" : "knaredla@iu.edu",
+                "phone": 8123189999,"subscriptionValid":"True"}
+```
+
+```
+Type:         GET
+URL:          http://127.0.0.1:5000/manage_subscription/find/knaredla@iu.edu
+```
+
+```
+Type:         DELETE
+URL:          http://127.0.0.1:5000/manage_subscription/update/knaredla@iu.edu
+```  
+
+  * 2) Using test.py: Follow the above procedure to start the service in a new terminal and run test.py file for test 
+       cases.
+
+       `python test.py`
