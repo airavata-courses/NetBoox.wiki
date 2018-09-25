@@ -22,8 +22,8 @@ There are two-ways to test this microservice.
     Type:         POST
     Content-Type: JSON(application/json)
     URL:          http://127.0.0.1:5000/manage_subscription/add
-    BODY:         {"firstname": "keerthi", "lastname": "naredla", "email" : "knaredla@iu.edu",
-                "phone": 8123189999,"subscriptionValid":"True"}
+    BODY:         {"firstname": "keerthi", "lastname": "naredla", 
+                "email" : "knaredla@iu.edu","phone": 8123189999,"subscriptionValid":"True"}
     ```
 
     ```
