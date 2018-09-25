@@ -11,3 +11,10 @@
 
 ### Querying the Micro Service
 
+Using Postman: you can run the following POST/GET Requests
+
+    ```
+    Type:         GET
+    Content-Type: JSON(application/json)
+    URL:          http://localhost:8080/Netbux_Microservice/netbux/getbooks/
+    ```
