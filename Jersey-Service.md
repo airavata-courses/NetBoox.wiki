@@ -53,4 +53,9 @@ Using Postman: you can run the following GET Request.
     Content-Type: JSON(application/json)
     URL:          http://localhost:8080/Netbux_Microservice/netbux/getbooks/
     ```
-    
+
+You can also test the service using Eclipse.
+
+Importing the project as an `existing maven project`. 
+
+Setup `run configurations` as `maven build` -> `clean install`. Make sure add the project in tomcat.
