@@ -15,3 +15,10 @@ Use the below links to test web services. You don't need to set up anything on y
   http://0464a84f.ngrok.io/graphql
   
   Test the service by using queries written [here](https://github.com/airavata-courses/distributors/wiki/Node-JS-Microservice)
+
+
+* Jenkins:
+   
+    We have configured Jenkins to automatically pull changes from Github upon a push. It clones the latest changes from the repository, installs all dependencies, builds the application and then deploys it. 
+
+_Going to update screenshots in some time_
