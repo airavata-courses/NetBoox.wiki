@@ -36,6 +36,6 @@ Type:         DELETE
 URL:          http://127.0.0.1:5000/manage_subscription/update/knaredla@iu.edu
 ```  
 
-* Using test.py: Follow the above procedure to start the service in a new terminal and run test.py file for test cases.
+* Using test.py: Follow the above procedure in a new terminal and run test.py file for testing flask-microservice.
     
        `python test.py`
