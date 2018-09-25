@@ -1,1 +1,15 @@
-Please get in touch with any one of us. We will provide you links to our microservices that you can test with the postman. We can also provide you a link to our frontend and show Jenkins build logs.
+Here are the links to test services -
+
+* Java Jersey:
+
+   Open postman and send a get request to the following link:
+
+   http://ace5da34.ngrok.io/Netbux_Microservice/netbux/getbooks/
+
+* Node.js:
+
+  Open the following link in your web browser.
+
+  http://0464a84f.ngrok.io/graphql
+  
+  Test the service by using queries written [here](https://github.com/airavata-courses/distributors/wiki/Node-JS-Microservice)
