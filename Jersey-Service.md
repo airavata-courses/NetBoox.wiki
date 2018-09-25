@@ -11,7 +11,7 @@
 
 ### Querying the Micro Service
 
-Using Postman: you can run the following POST/GET Requests
+Using Postman: you can run the following GET Request.
 
     ```
     Type:         GET
