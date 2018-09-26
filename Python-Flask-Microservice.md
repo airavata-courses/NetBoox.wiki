@@ -24,19 +24,24 @@ There are two-ways to test this microservice.
     ```
     Type:         POST
     Content-Type: JSON(application/json)
-    URL:          http://127.0.0.1:5000/manage_subscription/add
+    URL:          http://127.0.0.1:5000/manage_subscription/addUser
     BODY:         {"firstname": "keerthi", "lastname": "naredla", 
                "email" : "knaredla@iu.edu","phone": 8123189999,"subscriptionValid":"True"}
     ```
 
     ```
     Type:         GET
-    URL:          http://127.0.0.1:5000/manage_subscription/find/knaredla@iu.edu
+    URL:          http://127.0.0.1:5000/manage_subscription/findOneUser/knaredla@iu.edu
+    ```
+
+    ```
+    Type:         GET
+    URL:          http://127.0.0.1:5000/manage_subscription/findAllUsers
     ```
 
     ```
     Type:         DELETE
-    URL:          http://127.0.0.1:5000/manage_subscription/update/knaredla@iu.edu
+    URL:          http://127.0.0.1:5000/manage_subscription/deleteUser/knaredla@iu.edu
     ```  
 
 * Using test.py: Follow the above procedure in a new terminal and run test.py file for testing flask-microservice.
