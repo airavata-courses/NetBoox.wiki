@@ -22,12 +22,11 @@ Use the below links to test web services. You don't need to set up anything on y
 
   You can test the below mentioned three endpoints using either a browser or Postman  
 
-   https://fc6c2843.ngrok.io/manage_subscription/findOneUser/knaredla@iu.edu  
-
    https://fc6c2843.ngrok.io/manage_subscription/findAllUsers  
 
-   https://fc6c2843.ngrok.io/manage_subscription/deleteUser/knaredla@iu.edu  
+   https://fc6c2843.ngrok.io/manage_subscription/findOneUser/knaredla@iu.edu  
 
+   https://fc6c2843.ngrok.io/manage_subscription/deleteUser/knaredla@iu.edu  
 
 * Jenkins:
    
