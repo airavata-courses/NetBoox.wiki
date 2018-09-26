@@ -49,11 +49,11 @@
 
 Using Postman: you can run the following GET Request.
 
-    ```
+```
     Type:         GET
     Content-Type: JSON(application/json)
     URL:          http://localhost:8080/Netbux_Microservice/netbux/getbooks/
-    ```
+```
 
 You can also test the service using Eclipse.
 
