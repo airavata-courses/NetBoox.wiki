@@ -1,6 +1,6 @@
 ## Idea
 
-Develop a book subscription portal (similar to Netflix) which allows end users to register themselves to BookFlix (name of the website) and read all the available books from anywhere and at anytime. 
+Develop a book subscription portal (similar to Netflix) which allows end users to register themselves to NetBoox (name of the website) and read all the available books from anywhere and at anytime. 
 
 ## Technologies (Not limited to)
 
