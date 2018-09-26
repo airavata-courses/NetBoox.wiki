@@ -22,14 +22,14 @@ Use the below links to test web services. You don't need to set up anything on y
 
   You can test the below mentioned three endpoints using either a browser or Postman  
 
-   https://fc6c2843.ngrok.io/manage_subscription/addUser  
+   https://060acca7.ngrok.io/manage_subscription/addUser  
   (as this is a POST request, you will have to submit a body of data as well; the detailed description  of the endpoint is present [here](https://github.com/airavata-courses/distributors/wiki/Python-Flask-Microservice))  
 
-   https://fc6c2843.ngrok.io/manage_subscription/findAllUsers  
+   https://060acca7.ngrok.io/manage_subscription/findAllUsers  
 
-   https://fc6c2843.ngrok.io/manage_subscription/findOneUser/knaredla@iu.edu  
+   https://060acca7.ngrok.io/manage_subscription/findOneUser/knaredla@iu.edu  
 
-   https://fc6c2843.ngrok.io/manage_subscription/deleteUser/knaredla@iu.edu  
+   https://060acca7.ngrok.io/manage_subscription/deleteUser/knaredla@iu.edu  
 
 * Jenkins:
    
