@@ -6,7 +6,7 @@ Use the below links to test web services. You don't need to set up anything on y
 
    Open postman and send a get request to the following link:
 
-   http://ace5da34.ngrok.io/Netbux_Microservice/netbux/getbooks/
+   http://d692a4a6.ngrok.io/Netbux_Microservice/netbux/getbooks/
 
    You can directly open this in your browser as well.
 
@@ -14,7 +14,7 @@ Use the below links to test web services. You don't need to set up anything on y
 
   Open the following link in your web browser.
 
-  http://0464a84f.ngrok.io/graphql
+  http://69a36e08.ngrok.io/graphql
   
   Test the service by using queries written [here](https://github.com/airavata-courses/distributors/wiki/Node-JS-Microservice)
 
