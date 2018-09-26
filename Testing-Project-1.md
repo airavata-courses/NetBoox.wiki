@@ -6,7 +6,7 @@ Use the below links to test web services. You don't need to set up anything on y
 
    Open postman and send a get request to the following link:
 
-   http://d692a4a6.ngrok.io/Netbux_Microservice/netbux/getbooks/
+   http://6191348b.ngrok.io/Netbux_Microservice/netbux/getbooks/
 
    You can directly open this in your browser as well.
 
@@ -14,7 +14,7 @@ Use the below links to test web services. You don't need to set up anything on y
 
   Open the following link in your web browser.
 
-  http://69a36e08.ngrok.io/graphql
+  http://59b92a2a.ngrok.io/graphql
   
   Test the service by using queries written [here](https://github.com/airavata-courses/distributors/wiki/Node-JS-Microservice)
 
@@ -49,3 +49,10 @@ Note that builds are started by GitHub push.
 * Node.js Build:
 
     ![nodejs build](https://github.com/airavata-courses/distributors/blob/master/Nodejs%20build.png)
+
+* Python Flask Build:
+   
+    ![Flask build](https://github.com/airavata-courses/distributors/blob/master/flask%20build%201.png)
+
+
+    ![Flask build 2](https://github.com/airavata-courses/distributors/blob/master/flask%20build%202.png)
