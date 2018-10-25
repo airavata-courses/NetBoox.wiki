@@ -7,3 +7,7 @@ The architecture uses the following technologies -
 
 
 ![Architecture Diagram](https://github.com/airavata-courses/distributors/blob/master/netbux_architecture.png)
+
+Architecture on Jetstream:
+
+![architecture](https://github.com/airavata-courses/NetBoox/blob/master/jetstream%20architecture.png)
