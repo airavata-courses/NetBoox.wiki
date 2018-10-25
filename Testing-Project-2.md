@@ -1,6 +1,9 @@
 ## Jenkins URL:  
 http://149.165.170.200:8080  
 
+Credentials:
+admin admin
+
 ## Jersey Service:  
 
 http://149.165.170.232:8080/Netbux_Microservice/netbux/books/getBooks  
@@ -25,3 +28,5 @@ http://149.165.170.82:4001/graphql
   }
 }
 ```
+
+Python service is currently not up because Kafka needs minimum 4gb ram and our instances have 2gb.
