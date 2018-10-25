@@ -19,6 +19,39 @@ http://149.165.170.232:8080/Netbux_Microservice/netbux/authors/getAuthorById/5bc
 http://149.165.170.82:4001/graphql  
 
 ```
+  mutation{
+	addUserProfile (firstName: "Abc", lastName: "Xyz", email: "abc@example.com", 
+    phone: "+19999999999", subscriptionValid: true, subscriptionEnds: "September 13, 2018") {
+    id
+    firstName
+    lastName
+    phone
+    email
+    subscriptionValid
+    subscriptionEnds
+    readList
+    errorMsg
+  }
+}
+```
+
+```
+mutation{
+	updateUserProfile (_id:"5b9f2b8bea3ba19f64317a1b", firstName: "Pqr", email: "pqr@example.com") {
+    id
+    firstName
+    lastName
+    phone
+    email
+    subscriptionValid
+    subscriptionEnds
+    readList
+    errorMsg
+  }
+}
+```
+
+```
 {
   getAllUserProfiles{
     id
@@ -28,5 +61,14 @@ http://149.165.170.82:4001/graphql
   }
 }
 ```
+
+```
+{
+  getUserProfile (subscriptionValid:true){
+    id
+    email
+  }
+}  
+```  
 
 Python service is currently not up because Kafka needs minimum 4gb ram and our instances have 2gb.
