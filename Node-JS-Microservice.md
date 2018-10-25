@@ -24,7 +24,7 @@
   mutation{
 	addUserProfile (firstName: "Abc", lastName: "Xyz", email: "abc@example.com", 
     phone: "+19999999999", subscriptionValid: true, subscriptionEnds: "September 13, 2018") {
-    _id
+    id
     firstName
     lastName
     phone
@@ -40,7 +40,7 @@
 ```
 mutation{
 	updateUserProfile (_id:"5b9f2b8bea3ba19f64317a1b", firstName: "Pqr", email: "pqr@example.com") {
-    _id
+    id
     firstName
     lastName
     phone
@@ -56,7 +56,7 @@ mutation{
 ```
 {
   getAllUserProfiles{
-    _id
+    id
     firstName
     phone
     email
@@ -67,7 +67,7 @@ mutation{
 ```
 {
   getUserProfile (subscriptionValid:true){
-    _id
+    id
     email
   }
 }  
