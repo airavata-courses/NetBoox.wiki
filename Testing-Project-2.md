@@ -1,2 +1,8 @@
 Jenkins URL : 
 http://149.165.170.200:8080
+
+Jersey Service:
+http://149.165.170.232:8080/Netbux_Microservice/netbux/books/getBooks
+http://149.165.170.232:8080/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b
+http://149.165.170.232:8080/Netbux_Microservice/netbux/books/getAuthors
+http://149.165.170.232:8080/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea
