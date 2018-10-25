@@ -11,3 +11,8 @@ The architecture uses the following technologies -
 Architecture on Jetstream:
 
 ![architecture](https://github.com/airavata-courses/NetBoox/blob/master/jetstream%20architecture.png)
+
+Architecture after Kafka Integration:
+
+![architecture](https://github.com/airavata-courses/NetBoox/blob/master/architecture-with-kafka.png)
+
