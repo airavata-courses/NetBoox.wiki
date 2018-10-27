@@ -20,7 +20,7 @@ http://149.165.170.82:4001/graphql
 
 ```
   mutation{
-	addUserProfile (firstName: "Abc", lastName: "Xyz", email: "abc@example.com", 
+	addUserProfile (firstName: "Abc", lastName: "Xyz", email: "abc@example.com", password: "abc$#@123"
     phone: "+19999999999", subscriptionValid: true, subscriptionEnds: "September 13, 2018") {
     id
     firstName
@@ -37,7 +37,7 @@ http://149.165.170.82:4001/graphql
 
 ```
 mutation{
-	updateUserProfile (_id:"5b9f2b8bea3ba19f64317a1b", firstName: "Pqr", email: "pqr@example.com") {
+	updateUserProfile (id:"5b9f2b8bea3ba19f64317a1b", firstName: "Pqr", email: "pqr@example.com") {
     id
     firstName
     lastName
