@@ -18,6 +18,7 @@ http://149.165.170.232:8080/Netbux_Microservice/netbux/authors/getAuthorById/5bc
 
 http://149.165.170.82:4001/graphql  
 
+## Note: Kindly update the values in the below mentioned query with your values. Below values are just for illustration.
 ```
   mutation{
 	addUserProfile (firstName: "Abc", lastName: "Xyz", email: "abc@example.com", password: "abc$#@123"
