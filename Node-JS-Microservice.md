@@ -20,6 +20,9 @@
     * You can use any of the below mentioned queries **individually** to perform the testing of the application.  
     * Below mentioned are the queries to be used for testing using GraphiQL:  
 
+## Note:  
+    Please execute the below queries separately.
+
 ```
   mutation{
 	addUserProfile (firstName: "Abc", lastName: "Xyz", email: "abc@example.com", password: "abc$#@123"
