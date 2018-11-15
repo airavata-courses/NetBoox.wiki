@@ -1,6 +1,6 @@
 ## Load Balancing & Throughput
 Load Balancing is tested using JMeter the following are the steps to conduct the test
-* Install JMeter from here
+* Install JMeter 
 * Add get requests for each of the services
 * Select the number of requests to be sent for each of these services
 * Run the service
@@ -8,8 +8,7 @@ The following are the graphs for 10,00 requests sent for each of the services
  
 ## Fault Tolerant
 
-Chaos butler inspired from chaos monkey is developed for Jenkins injects random chaos in Jenkins build-agents which has direct effect on the microservices. The Chaos Butler also logs its actions to the main log. The below are the steps we followed to configure chaos-butler and the resulting logs.
-
+Chaos butler inspired from chaos monkey is developed for Jenkins injects random chaos in Jenkins build-agents which has a direct effect on the microservices. The Chaos Butler also logs its actions to the main log. The below are the steps we followed to configure chaos-butler and the resulting logs.
 
  
 We also attempted to use Trogdor a fault injecting tool for kafka. But with the current version of Kafka installed on the server some of the tests failed and to have new version need to change a lot in config files. For now, below are the steps followed and the last error. 
