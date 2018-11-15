@@ -8,10 +8,10 @@ The following are the graphs for 10,00 requests sent for each of the services
  
 ## Fault Tolerant
 
-Chaos butler inspired from chaos monkey is developed for Jenkins injects random chaos in Jenkins build-agents which has a direct effect on the microservices. The Chaos Butler also logs its actions to the main log. The below are the steps we followed to configure chaos-butler and the resulting logs.
+Chaos Butler inspired from chaos monkey is developed for Jenkins injects random chaos in Jenkins build-agents which has a direct effect on the microservices. The Chaos Butler also logs its actions to the main log. The below are the steps we followed to configure chaos-butler and the resulting logs.
 
  
-We also attempted to use Trogdor a fault injecting tool for kafka. But with the current version of Kafka installed on the server some of the tests failed and to have new version need to change a lot in config files. For now, below are the steps followed and the last error. 
+We also attempted to use Trogdor a fault injecting tool for Kafka. But with the current version of Kafka installed on the server, tests didn't execute as expected. For now, below are the steps followed and the last error. 
 
 ``` ./bin/trogdor.sh agent --agent.config ./config/trogdor.conf --node-name node0 ```
 
@@ -21,7 +21,5 @@ We also attempted to use Trogdor a fault injecting tool for kafka. But with the 
 
 ## High Availability
 
-We were able to successfully test High Availability by creating two replicas for one microservice and zoo-keeper directs the traffic to the available service replica, even if one replica is down the other service gracefully takes care of the requests. 
+We were able to successfully test High Availability by creating two replicas for one microservice and zoo-keeper directs the traffic to the available service replica. Therefore, if one replica is down the other service gracefully takes care of the requests. 
 
- 
-## Elasticity
