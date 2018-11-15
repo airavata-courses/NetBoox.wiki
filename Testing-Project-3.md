@@ -34,6 +34,11 @@ Throughput was found to be 228 requests per second with 0% errors -
 
 Chaos Butler inspired from chaos monkey is developed for Jenkins injects random chaos in Jenkins build-agents which has a direct effect on the microservices. The Chaos Butler also logs its actions to the main log. The below are the steps we followed to configure chaos-butler and the resulting logs.
 
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/chaos_butler1.png)
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/chaos_butler2.png)
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs_chaos.png)
  
 We also attempted to use Trogdor a fault injecting tool for Kafka. But with the current version of Kafka installed on the server, tests didn't execute as expected. For now, below are the steps followed and the last error. 
 
