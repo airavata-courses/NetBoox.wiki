@@ -4,8 +4,32 @@ Load Balancing is tested using JMeter the following are the steps to conduct the
 * Add get requests for each of the services
 * Select the number of requests to be sent for each of these services
 * Run the service
-The following are the graphs for 10,00 requests sent for each of the services
- 
+### Jersey Services Test
+
+* 10,000 requests were sent to the getBooks service written in Java Jersey. It was able to successfully process all requests with a throughput of 1788 requests per second. Although it failed when 100,000 requests were sent indicating that it stills needs improvement.
+
+All requests were successfully processed taking about 15-20ms for each request -  
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/jersey_test1.png)  
+  
+Got correct response -  
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/jersey_test2.png)  
+  
+Throughput was found to be 1788 requests per second with 0% errors -  
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/jersey_test3.png)  
+  
+### Nodejs Services Test
+
+1,000 requests were sent to the getUserProfile service written in Nodejs. It was able to successfully process all requests with a throughput of 228 requests per second. Although it failed when 10,000 requests were sent indicating that it stills needs improvement.
+
+Got correct response -  
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs_test1.png)
+
+All requests were successfully processed -  
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs_test2.png)
+
+Throughput was found to be 228 requests per second with 0% errors -  
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs_test3.png)
+
 ## Fault Tolerant
 
 Chaos Butler inspired from chaos monkey is developed for Jenkins injects random chaos in Jenkins build-agents which has a direct effect on the microservices. The Chaos Butler also logs its actions to the main log. The below are the steps we followed to configure chaos-butler and the resulting logs.
