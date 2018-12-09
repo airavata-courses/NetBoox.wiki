@@ -39,8 +39,20 @@ Kafka is an integral messaging tool used in our system. And we implemented Kafka
 
 ## Testing
 	
-## Conclusion
+## Evolution
 Summarize how your approach to your system evolved over the semester (or as long as you have been working on it).
+
+* Phase 1: In phase 1, we brainstormed on project Idea, came up with design architecture and then started to develop 3 microservices and a frontend. Apart from that, we deployed the services on JetStream servers and Jenkins is set up for CI/CD and  We were successfully able to test each of the microservices from respective postman,GraphQL without any local setup requirement.
+
+* Phase 2: We configured to deploy services via JetStream API rather than Atmosphere and integrated Zookeeper for Service 
+  Discovery, Kafka as messaging-broker between some of our microservices. During this phase we even explored RabbitMQ as 
+  messaging-tool but we went with Kafka, developed kafka-clients for the required services.
+
+* Phase 3: We attempted to profile the current system throughput,fault-tolerance and load balancing with use of tools such 
+ as Jmeter, Jenkins-Chaos Butler and created two replicas for one of the services to test Zookeeper functionality for high 
+ availability and load balance.
+
+* Phase 4: We updated the entire system architecture with Kubernetes and Docker. Now, each of the microservices is containerized and push to docker hub. Using Kubernetes, the entire system is successfully deployed on IU JetStream and TACC Cloud, achieving multi-cloud architecture. Each of the services are now scalable,highly available and load-balanced.
 	
 	
  
