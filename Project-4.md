@@ -2,7 +2,7 @@
 
 Netboox is a platform for subscribed users to view and read books. We have 5 main categories of microservices written in different languages to handle each of the features such as User profile, Manage Subscription, View Books and Frontend Service. Apart from that, there is Email Service, which sends an email to the user when the subscription starts and ends.
 
-Technologies Used: Node JS, Java Jersey, Python Flask, VueJS, MONGODB, GraphQL, Kafka, ZooKeeper, Jenkins,  Docker, Kubernetes.  
+Technologies Used: Node JS, Java Jersey, Python Flask, VueJS, MongoDB, GraphQL, Kafka, ZooKeeper, Jenkins,  Docker, Kubernetes.  
  
 ## Jetstream Architecture 
 
