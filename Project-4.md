@@ -39,8 +39,6 @@ There are two Kubernetes clusters: one is deployed on IU JetStream and the other
 
 ## Implementation  
 
-### Load Balancing
-
 ### Messaging
 Kafka is an integral messaging tool used in our system. And we implemented Kafka-clients in python and NodeJS to work with our respective services. Kafka is dependent on Zookeeper which is also used for service discovery.  
 
