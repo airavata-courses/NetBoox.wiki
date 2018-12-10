@@ -57,6 +57,10 @@ With multi-cloud deployment of kubernetes cluster on JetStream and TACC, the sys
 ### Scaling
 One of the major advantage of Kubernetes is to easily scale pods by assigning required count to replicas in deployment yaml file or from command line. We choose to specify 3 replicas of each microservice pod in yaml file prior to jenkins build, so that we have consistency in both Kubernetes clusters. Moreover, the kubernetes deployment will ensure that the replica count is always satisfied, for instance if one the pods fails then another pod is started immediately.
 
+### Load Balancing  
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/Nginx_controller_status.png)
+
 ## Testing
 
 ### Performance before Kubernetes  
