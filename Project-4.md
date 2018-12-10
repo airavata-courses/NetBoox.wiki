@@ -52,14 +52,18 @@ Kafka is an integral messaging tool used in our system. And we implemented Kafka
 
 ### High Availability
 
-With multi-cloud deployment of kubernetes cluster on JetStream and TACC, the system is highly available. Because even if one of the cloud service provider is down the Zookeeper routes the user requests to another Cloud which has appropriate service to handle the request, which makes NetBoox platform is very much accessible.
+With the multi-cloud deployment of Kubernetes cluster on JetStream and TACC, the system is highly available. Because even if one of the cloud service providers is down the Zookeeper routes the user requests to another Cloud which has appropriate service to handle the request, which makes NetBoox platform is very much accessible.
 
 ### Scaling
-One of the major advantage of Kubernetes is to easily scale pods by assigning required count to replicas in deployment yaml file or from command line. We choose to specify 3 replicas of each microservice pod in yaml file prior to jenkins build, so that we have consistency in both Kubernetes clusters. Moreover, the kubernetes deployment will ensure that the replica count is always satisfied, for instance if one the pods fails then another pod is started immediately.
+One of the major advantages of Kubernetes is to easily scale pods by assigning required count to replicas in deployment yaml file or from the command line. We choose to specify 3 replicas of each microservice pod in yaml file prior to Jenkins build so that we have consistency in both Kubernetes clusters. Moreover, the Kubernetes deployment will ensure that the replica count is always satisfied, for instance, if one of the pods fails then another pod is started immediately.
 
 ### Proxy and Load Balancing  
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/Nginx_controller_status.png)
+
+### Fault Tolerance
+
+The Kubernetes deployment will ensure that the replica count is always satisfied, for instance, if one of the pods fails then another pod is started immediately.
 
 ## Testing
 
