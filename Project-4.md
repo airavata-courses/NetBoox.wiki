@@ -48,7 +48,7 @@ There are two Kubernetes clusters: one is deployed on IU JetStream and the other
 ## Implementation  
 
 ### Messaging
-Kafka is an integral messaging tool used in our system. And we implemented Kafka-clients in python and NodeJS to work with our respective services. Kafka is dependent on Zookeeper which is also used for service discovery.  
+Kafka is an integral messaging tool used in our system. And we implemented Kafka-clients in python and NodeJS to work with our respective services. Kafka is dependent on Zookeeper which we also used for service discovery. In the current architecuture, kafka and zookeeper are deployed on one server, where zookeeper primarily does service discovery for kubernetes cluster deployed on multi-cloud and kafka serves as common mesaage-broker for all kubernetes clusters. The reasons we came up with this architecture is to maintain consistency in data produced and consumed by services as wells as extra resources for kafka-broker might be required if it has to be deployed on kubernetes, which is now avoided. 
 
 ### High Availability
 
@@ -60,6 +60,7 @@ One of the major advantages of Kubernetes is to easily scale pods by assigning r
 ### Proxy and Load Balancing  
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/Nginx_controller_status.png)
+Load Balancing is achieved in two levels. One is through Zookeeper which isn't just for service discovery for Multi-cloud deployments but also acts as service orchestration tool. The user-requests traffic is load-balanced between two kubernetes clusters (in our case) in round-robin style. In the second level, we attempted to build nginx-ingress load-balancer for kubernetes as the default load balancing feature works for certain cloud providers such as google cloud platform and AWS. Therefore, when a user try to hit the endpoint of any service, the request is sent to one of the kubernetes cluster where it does the service-discovery, forward the request to appropriate node and then with nginx-ingress the available pod is chosen to handle the request
 
 ### Fault Tolerance
 
@@ -86,7 +87,7 @@ When 1000 requests were sent per second to our NodeJs service, we got a throughp
 
 ### Phase 2
 The system is configured to deploy services via JetStream API rather than Atmosphere and integrated Zookeeper for Service 
-Discovery. Also, Kafka has been configured as messaging-broker between UserProfile and ManageSubscription Service. Therefore, kafka-consumer clients are developed in python, nodejs for the respective microservice and a single kafka-producer is written, to which other microservices can send request payload (data,topic), to produce to kafka-broker.  On a side not we used a Single-ZooKeeper for Kafka as well as for Service Discovery. We integrated service discovery such that when each microservice is started it registers itself in zookeeper in ephemeral mode such that on session expiration all znodes get deleted. Apart from that,this phase we even explored RabbitMQ as an optional messaging-tool.
+Discovery. Also, Kafka has been configured as messaging-broker between UserProfile and ManageSubscription Service. Therefore, kafka-consumer clients are developed in python, nodejs for the respective microservice and a single kafka-producer is written, to which other microservices can send request payload (data,topic), to produce to kafka-broker.  On a side not we used a Single-ZooKeeper for Kafka as well as for Service Discovery. We programmed zookeeper service discovery for each of microservices using repective frameworks. For instance,Curator frameowork is used for Java (Jersey), node-zookeeper client for Nodejs and kazoo client for python service. Thus, when each microservice is started it registers itself in zookeeper in ephemeral mode such that on session expiration all znodes get deleted. Apart from that,in this phase we even explored RabbitMQ as an optional messaging-tool.
 
 ### Phase 3
  In this phase, we explored different tools and techniques to profile distributed systems. Then we attempted to test our current system throughput using Jmeter. For Java jersey service, 10,000 requests were sucessfully processed with a throughput of 1788 requests per second and for Nodejs service 1,000 requests were successfully handled with a throughput of 228 requests per second. But the system failed to respond when requests of say 100,000 were sent which indicates further improvement is required in load balancing. In addition to that, we learnt about chaos-monkey and found a similar plugin in Jenkins known as Chaos-Butler, which has the ability to insert chaos during jenkins build. We tested high-availability by creating two replicas for one microservice and zoo-keeper directs the traffic to the available service replica. Therefore, if one replica is down the other service gracefully takes care of the requests.
