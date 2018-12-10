@@ -6,6 +6,8 @@ Technologies Used: Node JS, Java Jersey, Python Flask, VueJS, MONGODB, GraphQL, 
  
 ## Architecture 
 
+![](https://github.com/airavata-courses/NetBoox/blob/master/final%20jetstream%20architecture.png)
+
 ### Microservices
 * User profile:
 When the user signs up a new user is added to users database and the details of the user such as username, password, name, email, phone, list of books are maintained. This service also validates when an existing user tries to login into Netboox. 
