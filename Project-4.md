@@ -37,6 +37,14 @@ Docker is primarily used to containerize our microservices. For each of the micr
 ### Multi-Cloud Deployment
 There are two Kubernetes clusters: one is deployed on IU JetStream and the other on TACC Cloud. The user requests traffic is directed to one of these clusters with help of Zookeeper Service Discovery which is specifically developed to do service discovery for Kubernetes cluster deployed on JetStream and TACC. 
 
+#### Zookeeper entry on IU cloud:  
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/zookeeper%20IU%20cloud.png)
+
+#### Zookeeper entry on TACC cloud:  
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/zookeeper%20TACC%20cloud.png)
+
 ## Implementation  
 
 ### Messaging
