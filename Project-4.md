@@ -4,9 +4,13 @@ Netboox is a platform for subscribed users to view and read books. We have 5 mai
 
 Technologies Used: Node JS, Java Jersey, Python Flask, VueJS, MONGODB, GraphQL, Kafka, ZooKeeper, Jenkins,  Docker, Kubernetes.  
  
-## Architecture 
+## Jetstream Architecture 
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/final%20jetstream%20architecture.png)
+
+## Kubernetes Architecture  
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/Kubernetes%20architecture.png)
 
 ### Microservices
 * User profile:
