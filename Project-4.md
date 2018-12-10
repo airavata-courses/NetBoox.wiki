@@ -44,7 +44,19 @@ Kafka is an integral messaging tool used in our system. And we implemented Kafka
 ### Resource management
 
 ## Testing
-	
+
+### Performance before Kubernetes  
+
+When 1000 requests were sent per second to our NodeJs service, we got a throughput of 45 requests per second with nearly 5% errors.   
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs-perf-before-kafka.png)
+
+### Performance after Kubernetes  
+
+When 1000 requests were sent per second to our NodeJs service, we got a throughput of 107 requests per second with 0 errors. By using Kubernetes, our throughput increased by more than double with no errors. This is clearly an improvement over our previous deployment where we didn't use Kubernetes.  
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs-perf-after-kafka.png)
+
 ## Evolution
 Summarize how your approach to your system evolved over the semester (or as long as you have been working on it).
 
