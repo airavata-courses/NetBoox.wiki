@@ -88,17 +88,47 @@ When 1000 requests were sent per second to our NodeJs service, we got a throughp
 ## Evolution
 
 ### Phase 1
- In phase 1, we brainstormed on project Idea, came up with design architecture and then started to develop 3 microservices,UI. Each of the microservices have individual database set up in mongoDB via mlab. The user id in UserProfile database is mantained in user's manage subscription database. Also, we deployed the services on JetStream servers allocating one server for each microservice. For CI/CD, Jenkins is configured with our git repository such that jenkins build takes place from time to time based on git commit and deployed on servers. By the end of this phase, we were successfully able to test each of the microservices from respective postman,GraphQL without any local setup requirement.
+#### Achievements
+* Designed the application Architecture.
+* Designed the database architecture.
+* Developed three microservices three in different language.
+* Configured CI/CD using Jenkins.
+
+In phase 1, we brainstormed on project Idea, came up with design architecture and then started to develop 3 microservices,UI. Each of the microservices have individual database set up in mongoDB via mlab. The user id in UserProfile database is mantained in user's manage subscription database. Also, we deployed the services on JetStream servers allocating one server for each microservice. For CI/CD, Jenkins is configured with our git repository such that jenkins build takes place from time to time based on git commit and deployed on servers. By the end of this phase, we were successfully able to test each of the microservices from respective postman,GraphQL without any local setup requirement.
 
 ### Phase 2
+#### Achievements
+* Designed the Jetstream API Architecture.
+* Configured Jetstream cloud - private network, instances, security groups, keys, floating IPs.
+* Evolved CI/CD to setup prod environment and deploy application on a bare metal host.
+* Implemented Service Registry and Discovery using Zookeeper.
+* Implemented message queues using kafka.
+
 The system is configured to deploy services via JetStream API rather than Atmosphere and integrated Zookeeper for Service 
 Discovery. Also, Kafka has been configured as messaging-broker between UserProfile and ManageSubscription Service. Therefore, kafka-consumer clients are developed in python, nodejs for the respective microservice and a single kafka-producer is written, to which other microservices can send request payload (data,topic), to produce to kafka-broker.  On a side not we used a Single-ZooKeeper for Kafka as well as for Service Discovery. We programmed zookeeper service discovery for each of microservices using repective frameworks. For instance,Curator frameowork is used for Java (Jersey), node-zookeeper client for Nodejs and kazoo client for python service. Thus, when each microservice is started it registers itself in zookeeper in ephemeral mode such that on session expiration all znodes get deleted. Apart from that,in this phase we even explored RabbitMQ as an optional messaging-tool.
 
 ### Phase 3
- In this phase, we explored different tools and techniques to profile distributed systems. Then we attempted to test our current system throughput using Jmeter. For Java jersey service, 10,000 requests were sucessfully processed with a throughput of 1788 requests per second and for Nodejs service 1,000 requests were successfully handled with a throughput of 228 requests per second. But the system failed to respond when requests of say 100,000 were sent which indicates further improvement is required in load balancing. In addition to that, we learnt about chaos-monkey and found a similar plugin in Jenkins known as Chaos-Butler, which has the ability to insert chaos during jenkins build. We tested high-availability by creating two replicas for one microservice and zoo-keeper directs the traffic to the available service replica. Therefore, if one replica is down the other service gracefully takes care of the requests.
+#### Achievements
+
+* Used several tools to test application for various factors involving distributed systems.
+* Tested application for - Performance, high availability, fault tolerance, load balancing.
+* Motivation to improve application performance on these factors.
+
+In this phase, we explored different tools and techniques to profile distributed systems. Then we attempted to test our current system throughput using Jmeter. For Java jersey service, 10,000 requests were sucessfully processed with a throughput of 1788 requests per second and for Nodejs service 1,000 requests were successfully handled with a throughput of 228 requests per second. But the system failed to respond when requests of say 100,000 were sent which indicates further improvement is required in load balancing. In addition to that, we learnt about chaos-monkey and found a similar plugin in Jenkins known as Chaos-Butler, which has the ability to insert chaos during jenkins build. We tested high-availability by creating two replicas for one microservice and zoo-keeper directs the traffic to the available service replica. Therefore, if one replica is down the other service gracefully takes care of the requests.
 
 ### Phase 4
- We updated the entire system architecture with Kubernetes and Docker. Now, each of the microservices is containerized and push to docker hub. Using kubernetes, the entire system is highly scalable and load-balanced compared to our previous verison of the system. The test results for throughput and load-balance are provided above. Along with that, we  successfully deployed kubernetes cluster on IU JetStream and TACC Cloud, achieving multi-cloud architecture. With  zookeeper service discovery, we are able to route traffic to one of the kubernetes cluster which in turn makes our Netboox platform highly available even if the an entire cloud is taken down.
+#### Achievements
+
+* Dockerized all microservices.
+* Deployed the application on a Kubernetes Cluster.
+* Multi-cloud(IU and TACC) deployment.
+* High availability.
+* Fault Tolerance:
+* Load Balancing.
+* Proxy.
+* Scalability.   
+
+We updated the entire system architecture with Kubernetes and Docker. Now, each of the microservices is containerized and push to docker hub. Using kubernetes, the entire system is highly scalable and load-balanced compared to our previous verison of the system. The test results for throughput and load-balance are provided above. Along with that, we  successfully deployed kubernetes cluster on IU JetStream and TACC Cloud, achieving multi-cloud architecture. With  zookeeper service discovery, we are able to route traffic to one of the kubernetes cluster which in turn makes our Netboox platform highly available even if the an entire cloud is taken down.
 	
 	
  
