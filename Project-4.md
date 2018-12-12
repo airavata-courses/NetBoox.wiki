@@ -36,7 +36,6 @@ The Email service sends an email when a user subscription starts and ends. This 
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/Workflow.png)
 
-
 ## Message-Broker
 Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription.  Email Service listens to specific topics in Kafka and works accordingly.
  
@@ -53,10 +52,10 @@ We created services to expose our microservices running on containers inside of 
 Using the nginx-ingress controller, we created a proxy for our Kubernetes cluster. Any request hitting the proxy is redirected to a Kuberentes service in our cluster based on the path. If the path is not present, the request gets redirected to a default back-end. 
 
 ## Multi-Cloud Deployment
-There are two Kubernetes clusters: one is deployed on IU JetStream and the other on TACC Cloud. The user requests traffic is directed to one of these clusters with help of Zookeeper Service Discovery which is specifically developed to do service discovery for Kubernetes cluster deployed on JetStream and TACC. 
+There are two Kubernetes clusters - one is deployed on the IU cloud and the other on the TACC Cloud. When a user hits a service from the frontend, the request gets redirected to either a Kubernetes cluster in IU cloud or TACC cloud. We achieved this by keeping the Zookeeper in between. Zookeeper has a registry for services in both IU and TACC cloud, it redirects the request randomly to any one of the Kubernetes clusters. When a request reaches a Kubernetes cluster, it gets handled appropriately by Kubernetes.  
 
 ## Service Discovery
-
+We have multi-level discovery in our application. Firstly, when a microservice is deployed, it gets the public IP address of the host on which it is deployed and makes an entry in the Zookeeper(on an ephemeral node). The entry in Zookeeper contains relevant information about a service like its name, IP address, port number, service version, registration time, payload etc. When it gets a request, it randomly returns information of the requested service on any cloud. 
 #### Zookeeper entry for IU cloud:  
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/zookeeper%20IU%20cloud.png)
