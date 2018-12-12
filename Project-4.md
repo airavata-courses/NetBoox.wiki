@@ -4,20 +4,7 @@ Netboox is a cloud-based application where users can read books on a subscriptio
 
 Technologies Used: Node JS, Java Jersey, Python Flask, VueJS, MongoDB, GraphQL, Kafka, ZooKeeper, Jenkins,  Docker, Kubernetes.  
 
- 
-## Jetstream Architecture 
-
-![](https://github.com/airavata-courses/NetBoox/blob/master/final%20jetstream%20architecture.png)
-
-## Kubernetes Architecture  
-
-![](https://github.com/airavata-courses/NetBoox/blob/master/Kubernetes%20architecture.png)
-
-## WorkFlow
-
-![](https://github.com/airavata-courses/NetBoox/blob/master/Workflow.png)
-
-### Microservices
+## Microservices
 * User profile:
 When a new user registers, the appropriate details such as username, password, name, email, phone are added to the database by user profile microservice and it also acts as producer for an addUser topic, a consumer for an updateUserProfile topic in Kafka-broker. When an existing user tries to login into Netboox, the user profile service validates the provided credentials to check if the user is valid and has an active subscription.
 
@@ -36,14 +23,30 @@ The frontend service basically connects all the other microservices user profile
 * Email Service:
 The Email service sends an email when a user subscription starts and ends. This communicates directly with Kafka message broker on appropriate topics.
 
-### Message-Broker
+ 
+## Jetstream Architecture 
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/final%20jetstream%20architecture.png)
+
+## Kubernetes Architecture  
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/Kubernetes%20architecture.png)
+
+## WorkFlow
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/Workflow.png)
+
+
+## Message-Broker
 Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription.  Email Service listens to specific topics in Kafka and works accordingly.
  
-### Docker and Kubernetes
+## Docker and Kubernetes
 Docker is primarily used to containerize our microservices. For each of the microservice we created container image through Dockerfile and push to public docker hub. These are in turn used to create deployment pods in kubernetes. Currently, for each kubernetes cluster we have 6 nodes such as Python, Flask, Jersey-2, Java, Fronted, Kafka-Broker and each node is a service which has 3 repilcas of pod with respective microservice container running in it.
 
-### Multi-Cloud Deployment
+## Multi-Cloud Deployment
 There are two Kubernetes clusters: one is deployed on IU JetStream and the other on TACC Cloud. The user requests traffic is directed to one of these clusters with help of Zookeeper Service Discovery which is specifically developed to do service discovery for Kubernetes cluster deployed on JetStream and TACC. 
+
+## Service Discovery
 
 #### Zookeeper entry for IU cloud:  
 
