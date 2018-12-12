@@ -41,7 +41,16 @@ The Email service sends an email when a user subscription starts and ends. This 
 Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription.  Email Service listens to specific topics in Kafka and works accordingly.
  
 ## Docker and Kubernetes
-Docker is primarily used to containerize our microservices. For each of the microservice we created container image through Dockerfile and push to public docker hub. These are in turn used to create deployment pods in kubernetes. Currently, for each kubernetes cluster we have 6 nodes such as Python, Flask, Jersey-2, Java, Fronted, Kafka-Broker and each node is a service which has 3 repilcas of pod with respective microservice container running in it.
+Docker is primarily used to containerize our microservices. For each of the microservice, we created a container image using a Dockerfile and pushed them to public docker hub repositories. These are in turn used to create deployment in Kubernetes. Currently, for each Kubernetes cluster(IU and TACC), we have 6 dedicated worker nodes for Python, Flask, Fronted, Kafka-Broker and 2 workers for Java jersey connected to a master Kubernetes node. 
+
+* Deployment:
+We created .yaml files for deployment. We labeled our worker nodes and used those labels to deploy our microservices on a dedicated worker node for that microservice(instead of deploying on all nodes). In our deployment(.yaml) files, we select a node on which Kubernetes should deploy, we chose to have 3 replicas/pods for each microservice, a rolling update strategy, a label for the deployment and container port on which the microservices are listening. 
+
+* Services:
+We created services to expose our microservices running on containers inside of a Kubernetes cluster to the public(the internet). We have a Kubernetes service for each microservice, that exposes the port number on the Kubernetes cluster and map the exposed port number to a port in a container. In our service files, we select a deployment(using labels) that should be used to serve any request landing on the exposed port, we defined the exposed port and the target port inside the container to which the request should be redirected.
+
+* Proxy:
+Using the nginx-ingress controller, we created a proxy for our Kubernetes cluster. Any request hitting the proxy is redirected to a Kuberentes service in our cluster based on the path. If the path is not present, the request gets redirected to a default back-end. 
 
 ## Multi-Cloud Deployment
 There are two Kubernetes clusters: one is deployed on IU JetStream and the other on TACC Cloud. The user requests traffic is directed to one of these clusters with help of Zookeeper Service Discovery which is specifically developed to do service discovery for Kubernetes cluster deployed on JetStream and TACC. 
