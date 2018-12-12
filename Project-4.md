@@ -1,6 +1,6 @@
 ## Project Overview
 
-Netboox is a platform where users can login/sign up to view and read books. The platform keeps track of user profile and their subscription. We have 5 main categories of microservices written in different languages to handle each of the features such as User profile, Manage Subscription, View Books and Frontend Service. Apart from that, there is Email Service, which sends an email to the user when the subscription starts and ends.
+Netboox is a cloud-based application where users can read books on a subscription basis. The platform keeps track of user profile and their subscription. We have 5 main categories of microservices written in different languages to provide overall functionality of application such as user profile services, manage subscription services, book/author services, and a frontend service. Apart from that, there is an email service, which sends an email to the user when the subscription starts and ends.
 
 Technologies Used: Node JS, Java Jersey, Python Flask, VueJS, MongoDB, GraphQL, Kafka, ZooKeeper, Jenkins,  Docker, Kubernetes.  
 
@@ -19,19 +19,22 @@ Technologies Used: Node JS, Java Jersey, Python Flask, VueJS, MongoDB, GraphQL, 
 
 ### Microservices
 * User profile:
-When a new user registers, the appropriate details such as username, password, name, email, phone are added to database by user profile microservice and it also acts as producer for addUser topic, consumer for updateUserProfile topic in kafka-broker. When an existing user tries to login into Netboox, the user profile service validates the username and password to check if the user is valid as wells as subscription is valid or not. 
+When a new user registers, the appropriate details such as username, password, name, email, phone are added to the database by user profile microservice and it also acts as producer for an addUser topic, a consumer for an updateUserProfile topic in Kafka-broker. When an existing user tries to login into Netboox, the user profile service validates the provided credentials to check if the user is valid and has an active subscription.
 
 * Manage Subscription:
-This service keeps track of user subscription and it consumes data from addUser topic in kafka-broker. So when a new user is added, subscription is made valid and added to users database. Similarly, when the user cancels subscription it is recorded and produced to updateUserprofile topic in kafka-broker. 
+This service keeps track of user subscription and it consumes data from an addUser topic in Kafka-broker. So when a new user is added, the subscription is made valid and added to users database. Similarly, when the user cancels subscription it is recorded and produced to an updateUserprofile topic in Kafka-broker. 
 
-* Author services:
+* Author Services:
 Author services are used to retrieve authors that have a book in the system. Front-end can retrieve all authors or a particular author by its id.
-* View/Get Books:
-View Books service retrieves the list of books in the database with all the details of the book and displays when the user logins and the book is loaded when the user selects. A book can be retrieved by book id as well. When a get book service is called it needs information of its authors as well, so the book service discovers the author service from the Zookeeper using the Curator framework and calls the get author service to get information of authors of the book.  
+
+* Book Services:
+Books service can be used to get all books in the system or a particular book by its ID. When a get book service is called it needs information of its authors as well, so the book service discovers the author service from the Zookeeper using the Curator framework and calls the get author service to get information of authors of the book.  
+
 * Frontend Service:
-The frontend service basically connects all the other 3 services user profile, manage subscription and Get Books. A zookeeper Service discovery is integrated to handle the request from frontend to appropriate microservice
+The frontend service basically connects all the other microservices user profile, manage subscription and books. A zookeeper Service discovery is integrated to handle the request from frontend to appropriate microservice.
+
 * Email Service:
-The Email service sends email when a user subscription starts and ends. This communicates directly with Kafka message broker on appropriate topics.
+The Email service sends an email when a user subscription starts and ends. This communicates directly with Kafka message broker on appropriate topics.
 
 ### Message-Broker
 Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription.  Email Service listens to specific topics in Kafka and works accordingly.
