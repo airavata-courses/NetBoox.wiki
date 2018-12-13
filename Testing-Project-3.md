@@ -19,16 +19,10 @@ Throughput was found to be 1788 requests per second with 0% errors -
   
 ### Nodejs Services Test
 
-1,000 requests were sent to the getUserProfile service written in Nodejs. It was able to successfully process all requests with a throughput of 228 requests per second. Although it failed when 10,000 requests were sent indicating that it stills needs improvement.
+1,000 requests were sent to the getUserProfile service written in Nodejs. It was able to successfully process most of the requests with a throughput of 45 requests per second. It failed terribly when 10,000 requests were sent indicating that it stills needs improvement.
 
-Got correct response -  
-![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs_test1.png)
-
-All requests were successfully processed -  
-![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs_test2.png)
-
-Throughput was found to be 228 requests per second with 0% errors -  
-![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs_test3.png)
+Throughput was found to be 45 requests per second with 4.5% errors -  
+![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs-perf-before-kafka.png)
 
 ## Fault Tolerant
 
