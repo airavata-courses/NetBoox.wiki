@@ -23,6 +23,10 @@ The frontend service basically connects all the other microservices user profile
 * Email Service:
 The Email service sends an email when a user subscription starts and ends. This communicates directly with Kafka message broker on appropriate topics.
 
+## WorkFlow
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/Workflow.png)
+
 ## Multi-Cloud Deployment
 We have our application replicated on two clouds. We have two Kubernetes clusters - one is deployed on the IU cloud and the other one on the TACC Cloud - which are an exact replica of each other. When a user hits a service from the frontend, the request gets redirected to either a Kubernetes cluster in IU cloud or TACC cloud. We achieved this by keeping the Zookeeper in between. Zookeeper has a registry for services in both IU and TACC cloud, it redirects the request randomly to any one of the Kubernetes clusters. When a request reaches a Kubernetes cluster, it gets handled appropriately by Kubernetes.  
  
@@ -48,19 +52,12 @@ We created services to expose our microservices running on containers inside of 
 * Proxy and load balancing:
 Using the nginx-ingress controller, we configured a proxy for our Kubernetes cluster. Any request hitting the proxy is redirected to a Kuberentes service in our cluster, making all services accessible from a single proxy endpoint. It also does the service load balancing based on the request path. If the path is not present, the request gets redirected to a default back-end. Since we don't have a domain name, we couldn't configure it to redirect requests based on domain and sub-domains. 
 
-![](https://github.com/airavata-courses/NetBoox/blob/master/Nginx_controller_status.png)
-
-## Message-Broker
-Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription. Email Service listens to specific topics in Kafka and works accordingly. 
-
-## WorkFlow
-
-![](https://github.com/airavata-courses/NetBoox/blob/master/Workflow.png)
+![](https://github.com/airavata-courses/NetBoox/blob/master/Nginx_controller_status.png) 
 
 ## Multi-level Service Discovery
 We have multi-level discovery in our application. Firstly, when a microservice is deployed, it gets the public IP address of the host on which it is deployed and makes an entry in the Zookeeper(on an ephemeral node). The entry in Zookeeper contains relevant information about a service like its UUID, name, IP address, port number, service version, registration time, payload etc. Zookeeper contains multiple copies(IU and TACC) of a single service, it randomly selects an available service and returns its information.    
 When a request is received by the Kubernetes cluster on an exposed port, the Kubernetes service discovers the available pods that are associated with the service and redirects the request to any one of them.
-We used ephemeral nodes in the Zookeeper so when a service goes down on a host, it's entry is automatically removed from the Zookeeper. This guarantees that the Zookeeper only discovers services that are up with margin of error nearly 0.
+We used ephemeral nodes in the Zookeeper so when a service goes down on a host, it's entry is automatically removed from the Zookeeper. This guarantees that the Zookeeper only discovers services that are up with a margin of error nearly 0.
 
 #### Zookeeper entry for IU cloud:  
 
@@ -83,6 +80,7 @@ We used Jenkins as our CI/CD tool. It is hosted on our build server. We have a d
 * At this point, Jenkins checks if the build was successful and is stable. If yes, it initiates the deployment on the TACC cloud.
 
 ## Messaging
+Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription. Email Service listens to specific topics in Kafka and works accordingly.  
 Kafka is an integrated messaging tool used in our system. And we implemented Kafka-clients in python and NodeJS to work with our respective services. Kafka is dependent on Zookeeper which we also used for service discovery. In the current architecture, Kafka and zookeeper are deployed on one server, where zookeeper primarily does service discovery for Kubernetes cluster deployed on two clouds and Kafka serves as common message-broker for all Kubernetes clusters. The reasons we came up with this architecture is to maintain consistency in data produced and consumed by services as wells as extra resources for Kafka-broker might be required if it has to be deployed on Kubernetes, which is now avoided. 
 
 ## High Availability
@@ -129,18 +127,18 @@ When 1000 requests were sent per second to our NodeJs service, we got a throughp
 * Developed three microservices in three different languages.
 * Configured CI/CD using Jenkins.
 
-In phase 1, we brainstormed on project Idea, came up with design architecture and then started to develop 3 microservices,UI. Each of the microservices have individual database set up in mongoDB via mlab. The user id in UserProfile database is mantained in user's manage subscription database. Also, we deployed the services on JetStream servers allocating one server for each microservice. For CI/CD, Jenkins is configured with our git repository such that jenkins build takes place from time to time based on git commit and deployed on servers. By the end of this phase, we were successfully able to test each of the microservices from respective postman,GraphQL without any local setup requirement.
+In phase 1, we brainstormed on project Idea, came up with design architecture and then started to develop 3 microservices, UI. Each of the microservices has an individual database set up in MongoDB via mlab. The user id in the UserProfile database is maintained in user's manage subscription database. Also, we deployed the services on JetStream servers allocating one server for each microservice. For CI/CD, Jenkins is configured with our git repository such that Jenkins build takes place from time to time based on git commit and deployed on servers. By the end of this phase, we were successfully able to test each of the microservices from the respective postman, GraphQL without any local setup requirement.
 
 ### Phase 2
 #### Achievements
 * Designed the Jetstream API Architecture.
 * Configured Jetstream cloud - private network, instances, security groups, keys, floating IPs.
-* Evolved CI/CD to setup prod environment and deploy application on a bare metal host.
+* Evolved CI/CD to setup prod environment and deploy the application on a bare metal host.
 * Implemented Service Registry and Discovery using Zookeeper.
-* Implemented message queues using kafka.
+* Implemented message queues using Kafka.
 
 The system is configured to deploy services via JetStream API rather than Atmosphere and integrated Zookeeper for Service 
-Discovery. Also, Kafka has been configured as messaging-broker between UserProfile and ManageSubscription Service. Therefore, kafka-consumer clients are developed in python, nodejs for the respective microservice and a single kafka-producer is written, to which other microservices can send request payload (data,topic), to produce to kafka-broker.  On a side not we used a Single-ZooKeeper for Kafka as well as for Service Discovery. We programmed zookeeper service discovery for each of microservices using repective frameworks. For instance,Curator frameowork is used for Java (Jersey), node-zookeeper client for Nodejs and kazoo client for python service. Thus, when each microservice is started it registers itself in zookeeper in ephemeral mode such that on session expiration all znodes get deleted. Apart from that,in this phase we even explored RabbitMQ as an optional messaging-tool.
+Discovery. Also, Kafka has been configured as messaging-broker between UserProfile and ManageSubscription Service. Therefore, Kafka-consumer clients are developed in python, nodejs for the respective microservice and a single kafka-producer is written, to which other microservices can send request payload (data,topic), to produce to kafka-broker.  On a side not we used a Single-ZooKeeper for Kafka as well as for Service Discovery. We programmed zookeeper service discovery for each of microservices using repective frameworks. For instance,Curator frameowork is used for Java (Jersey), node-zookeeper client for Nodejs and kazoo client for python service. Thus, when each microservice is started it registers itself in zookeeper in ephemeral mode such that on session expiration all znodes get deleted. Apart from that,in this phase we even explored RabbitMQ as an optional messaging-tool.
 
 ### Phase 3
 #### Achievements
