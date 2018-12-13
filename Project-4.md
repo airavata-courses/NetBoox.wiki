@@ -48,6 +48,8 @@ We created .yaml files for deployment. We labeled our worker nodes and used thos
 * Services:
 We created services to expose our microservices running on containers inside of a Kubernetes cluster to the public(the internet). We have a Kubernetes service for each microservice, that exposes the port number on the Kubernetes cluster and map the exposed port number to a port in a container. In our service files, we select a deployment(using labels) that should be used to serve any request landing on the exposed port, we defined the exposed port and the target port inside the container to which the request should be redirected.
 
+![](https://github.com/airavata-courses/NetBoox/blob/master/kubernetes_snapshot.png)
+
 * Proxy and load balancing:
 Using the nginx-ingress controller, we configured a proxy for our Kubernetes cluster. Any request hitting the proxy is redirected to a Kuberentes service in our cluster, making all services accessible from a single proxy endpoint. It also does the service load balancing based on the request path. If the path is not present, the request gets redirected to a default back-end. Since we don't have a domain name, we couldn't configure it to redirect requests based on domain and sub-domains. 
 
@@ -100,7 +102,7 @@ Kafka is an integrated messaging tool used in our system. And we implemented Kaf
 * Firstly as mentioned above, Zookeeper does the load balancing between IU and TACC clouds choosing any one of them randomly.
 * When the request hits the Kubernetes cluster, our Kubernetes service does the load balancing between pods. It chooses any one of the available pods randomly to serve the request. 
 
-### Fault Tolerance
+## Fault Tolerance
 * Kubernetes ensures that replica count is always satisfied, if one pod goes down it immediately brings another one up.
 * If one cloud goes down due to a cloud provider's fault, the other cloud can still serve requests.
 * Jenkins deploy on the TACC cloud only if the deployment on the IU cloud is successful and is stable. So even if for some reason, a bad build breaks the system - we will still have the TACC deployment up. 
