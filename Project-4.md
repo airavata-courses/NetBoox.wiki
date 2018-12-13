@@ -52,12 +52,13 @@ We created services to expose our microservices running on containers inside of 
 Using the nginx-ingress controller, we created a proxy for our Kubernetes cluster. Any request hitting the proxy is redirected to a Kuberentes service in our cluster based on the path. If the path is not present, the request gets redirected to a default back-end. 
 
 ## Multi-Cloud Deployment
-There are two Kubernetes clusters - one is deployed on the IU cloud and the other on the TACC Cloud. When a user hits a service from the frontend, the request gets redirected to either a Kubernetes cluster in IU cloud or TACC cloud. We achieved this by keeping the Zookeeper in between. Zookeeper has a registry for services in both IU and TACC cloud, it redirects the request randomly to any one of the Kubernetes clusters. When a request reaches a Kubernetes cluster, it gets handled appropriately by Kubernetes.  
+We have our application replicated on two clouds. We have two Kubernetes clusters - one is deployed on the IU cloud and the other one on the TACC Cloud - which are an exact replica of each other. When a user hits a service from the frontend, the request gets redirected to either a Kubernetes cluster in IU cloud or TACC cloud. We achieved this by keeping the Zookeeper in between. Zookeeper has a registry for services in both IU and TACC cloud, it redirects the request randomly to any one of the Kubernetes clusters. When a request reaches a Kubernetes cluster, it gets handled appropriately by Kubernetes.  
 
 ## Multi-level Service Discovery
 We have multi-level discovery in our application. Firstly, when a microservice is deployed, it gets the public IP address of the host on which it is deployed and makes an entry in the Zookeeper(on an ephemeral node). The entry in Zookeeper contains relevant information about a service like its UUID, name, IP address, port number, service version, registration time, payload etc. Zookeeper contains multiple copies(IU and TACC) of a single service, it randomly selects an available service and returns its information.    
 When a request is received by the Kubernetes cluster on an exposed port, the Kubernetes service discovers the available pods that are associated with the service and redirects the request to any one of them.
- 
+We used ephemeral nodes in the Zookeeper so when a service goes down on a host, it's entry is automatically removed from the Zookeeper. This guarantees that the Zookeeper only discovers services that are up with margin of error nearly 0.
+
 #### Zookeeper entry for IU cloud:  
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/zookeeper%20IU%20cloud.png)
@@ -82,11 +83,16 @@ We used Jenkins as our CI/CD tool. It is hosted on our build server. We have a d
 Kafka is an integrated messaging tool used in our system. And we implemented Kafka-clients in python and NodeJS to work with our respective services. Kafka is dependent on Zookeeper which we also used for service discovery. In the current architecture, Kafka and zookeeper are deployed on one server, where zookeeper primarily does service discovery for Kubernetes cluster deployed on two clouds and Kafka serves as common message-broker for all Kubernetes clusters. The reasons we came up with this architecture is to maintain consistency in data produced and consumed by services as wells as extra resources for Kafka-broker might be required if it has to be deployed on Kubernetes, which is now avoided. 
 
 ## High Availability
-
-With the multi-cloud deployment of Kubernetes cluster on JetStream and TACC, the system is highly available. Because even if one of the cloud service providers is down the Zookeeper routes the user requests to another Cloud which has appropriate service to handle the request, which makes NetBoox platform is very much accessible.
+* We have our application replicated on two clouds, which makes sure our application is accessible even if one cloud goes down.  
+* We have multiple pods running of each service so that it can handle more requests.
+* We used rolling update strategy in our deployments which makes sure there is at least one pod running before terminating a pod. This guarantees zero-downtime. 
+* If one pod goes down, Kubernetes starts another pod immediately.  
 
 ## Scaling
-One of the major advantages of Kubernetes is to easily scale pods by assigning required count to replicas in deployment yaml file or from the command line. We choose to specify 3 replicas of each microservice pod in yaml file prior to Jenkins build so that we have consistency in both Kubernetes clusters. Moreover, the Kubernetes deployment will ensure that the replica count is always satisfied, for instance, if one of the pods fails then another pod is started immediately.
+* Scaling our application is straight-forward. Currently, we chose to have 3 replicas for each microservice.
+* If a particular service has to be scaled, all we have to do is to change replica count in our .yaml file and commit.
+* As mentioned in CI/CD portion, Jenkins will take care of new deployment. It is configured to handle any changes in Dockerfile and deployment files as well.
+* Within a few minutes, our application will be scaled without any need to manually touch the Kubernetes cluster.
 
 ## Proxy and Load Balancing  
 
