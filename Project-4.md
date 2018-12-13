@@ -180,28 +180,30 @@ http://149.165.170.200:8080/
 
 Commit on jersey_service, 8-microservice-flask, 5-Microservice-in-Node-JS to initiate build for that particular service.
 
-Links to test Jersey services -  
+#### Java/Jersey -  
+
 * IU:  
 ```
-[http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBooks](http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBooks)
-[http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b](http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b)
-[http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthors](http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthors)
-[http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea](http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea)
+http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBooks
+http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b
+http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthors
+http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea
 ```
 
 * TACC:  
 ```
-http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthors
 http://129.114.104.238:30003/Netbux_Microservice/netbux/books/getBooks
-http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea
 http://129.114.104.238:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b
+http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthors
+http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea
 ```
 
-NodeJs:
-IU:
+#### NodeJs:
+
+* IU:
 http://149.165.170.107:30001/graphql
 
-TACC:
+* TACC:
 http://129.114.104.108:30001/graphql
 
 Then execute the below queries seperately.
@@ -258,8 +260,35 @@ mutation{
   }
 }  
 ```  
- 
 
+#### Python/Flask:
+
+Below URL is for the IU cloud. If you want to hit the TACC cluster change the address to `http://129.114.104.113:30002/` 
+
+* Using Postman: you can run the following POST/GET Requests
+
+    ```
+    Type:         POST
+    Content-Type: JSON(application/json)
+    URL:          http://149.165.170.107:30002/manage_subscription/addUser
+    BODY:         {"firstname": "keerthi", "lastname": "naredla", 
+               "email" : "knaredla@iu.edu","phone": 8123189999,"subscriptionValid":"True"}
+    ```
+
+    ```
+    Type:         GET
+    URL:          http://149.165.170.107:30002/manage_subscription/findOneUser/knaredla@iu.edu
+    ```
+
+    ```
+    Type:         GET
+    URL:          http://149.165.170.107:30002/manage_subscription/findAllUsers
+    ```
+
+    ```
+    Type:         DELETE
+    URL:          http://149.165.170.107:30002/manage_subscription/deleteUser/knaredla@iu.edu
+    ```
 
 
 
