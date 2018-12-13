@@ -118,6 +118,16 @@ When 1000 requests were sent per second to our NodeJs service, we got a throughp
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/testing_results/nodejs-perf-after-kafka.png)
 
+## Challenges
+* Setting up the Kubernetes cluster on Jetstream - configuring the master node and joining worker nodes.
+* Docker login on ubuntu need credentials in a CredStore, had to spend some time in changing the config.
+* After the Kubernetes installation, Kubectl was unable to bring pods up (was a problem with Kubelet).
+* Having multiple entry points for a Dockerfile(needed in our use case).
+* Faced problems with cloud provider's default LoadBalancer as OpenStack's LoadBalancer is tricky to implement. It would have been much easier in AWS or Google.
+* Docker login through a Jenkins job.
+* Configuring the nginx-ingress controller. Configuration was done but it's pod still crashes sometimes, It looks like a version mismatch according to Google.
+* Coming up with a way to achieve multi-Cloud deployment, its build strategies, maintaining the exact replica, build fail on one cloud shouldn't affect the deployment on the other cloud. 
+
 ## Evolution
 
 ### Phase 1
