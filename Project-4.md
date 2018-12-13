@@ -54,8 +54,10 @@ Using the nginx-ingress controller, we created a proxy for our Kubernetes cluste
 ## Multi-Cloud Deployment
 There are two Kubernetes clusters - one is deployed on the IU cloud and the other on the TACC Cloud. When a user hits a service from the frontend, the request gets redirected to either a Kubernetes cluster in IU cloud or TACC cloud. We achieved this by keeping the Zookeeper in between. Zookeeper has a registry for services in both IU and TACC cloud, it redirects the request randomly to any one of the Kubernetes clusters. When a request reaches a Kubernetes cluster, it gets handled appropriately by Kubernetes.  
 
-## Service Discovery
-We have multi-level discovery in our application. Firstly, when a microservice is deployed, it gets the public IP address of the host on which it is deployed and makes an entry in the Zookeeper(on an ephemeral node). The entry in Zookeeper contains relevant information about a service like its name, IP address, port number, service version, registration time, payload etc. When it gets a request, it randomly returns information of the requested service on any cloud. 
+## Multi-level Service Discovery
+We have multi-level discovery in our application. Firstly, when a microservice is deployed, it gets the public IP address of the host on which it is deployed and makes an entry in the Zookeeper(on an ephemeral node). The entry in Zookeeper contains relevant information about a service like its UUID, name, IP address, port number, service version, registration time, payload etc. Zookeeper contains multiple copies(IU and TACC) of a single service, it randomly selects an available service and returns its information.    
+When a request is received by the Kubernetes cluster on an exposed port, the Kubernetes service discovers the available pods that are associated with the service and redirects the request to any one of them.
+ 
 #### Zookeeper entry for IU cloud:  
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/zookeeper%20IU%20cloud.png)
