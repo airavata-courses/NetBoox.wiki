@@ -78,17 +78,17 @@ We used Jenkins as our CI/CD tool. It is hosted on our build server. We have a d
 * It then creates a new Kubernetes service in order to expose the deployment to the internet.
 * At this point, Jenkins checks if the build was successful and is stable. If yes, it initiates the deployment on the TACC cloud.
 
-### Messaging
-Kafka is an integral messaging tool used in our system. And we implemented Kafka-clients in python and NodeJS to work with our respective services. Kafka is dependent on Zookeeper which we also used for service discovery. In the current architecuture, kafka and zookeeper are deployed on one server, where zookeeper primarily does service discovery for kubernetes cluster deployed on multi-cloud and kafka serves as common mesaage-broker for all kubernetes clusters. The reasons we came up with this architecture is to maintain consistency in data produced and consumed by services as wells as extra resources for kafka-broker might be required if it has to be deployed on kubernetes, which is now avoided. 
+## Messaging
+Kafka is an integrated messaging tool used in our system. And we implemented Kafka-clients in python and NodeJS to work with our respective services. Kafka is dependent on Zookeeper which we also used for service discovery. In the current architecture, Kafka and zookeeper are deployed on one server, where zookeeper primarily does service discovery for Kubernetes cluster deployed on two clouds and Kafka serves as common message-broker for all Kubernetes clusters. The reasons we came up with this architecture is to maintain consistency in data produced and consumed by services as wells as extra resources for Kafka-broker might be required if it has to be deployed on Kubernetes, which is now avoided. 
 
-### High Availability
+## High Availability
 
 With the multi-cloud deployment of Kubernetes cluster on JetStream and TACC, the system is highly available. Because even if one of the cloud service providers is down the Zookeeper routes the user requests to another Cloud which has appropriate service to handle the request, which makes NetBoox platform is very much accessible.
 
-### Scaling
+## Scaling
 One of the major advantages of Kubernetes is to easily scale pods by assigning required count to replicas in deployment yaml file or from the command line. We choose to specify 3 replicas of each microservice pod in yaml file prior to Jenkins build so that we have consistency in both Kubernetes clusters. Moreover, the Kubernetes deployment will ensure that the replica count is always satisfied, for instance, if one of the pods fails then another pod is started immediately.
 
-### Proxy and Load Balancing  
+## Proxy and Load Balancing  
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/Nginx_controller_status.png)
 Load Balancing is achieved in two levels. One is through Zookeeper which isn't just for service discovery for Multi-cloud deployments but also acts as service orchestration tool. The user-requests traffic is load-balanced between two kubernetes clusters (in our case) in round-robin style. In the second level, we attempted to build nginx-ingress load-balancer for kubernetes as the default load balancing feature works for certain cloud providers such as google cloud platform and AWS. Therefore, when a user try to hit the endpoint of any service, the request is sent to one of the kubernetes cluster where it does the service-discovery, forward the request to appropriate node and then with nginx-ingress the available pod is chosen to handle the request
@@ -115,9 +115,9 @@ When 1000 requests were sent per second to our NodeJs service, we got a throughp
 
 ### Phase 1
 #### Achievements
-* Designed the application Architecture.
+* Designed the Application Architecture.
 * Designed the database architecture.
-* Developed three microservices three in different language.
+* Developed three microservices in three different languages.
 * Configured CI/CD using Jenkins.
 
 In phase 1, we brainstormed on project Idea, came up with design architecture and then started to develop 3 microservices,UI. Each of the microservices have individual database set up in mongoDB via mlab. The user id in UserProfile database is mantained in user's manage subscription database. Also, we deployed the services on JetStream servers allocating one server for each microservice. For CI/CD, Jenkins is configured with our git repository such that jenkins build takes place from time to time based on git commit and deployed on servers. By the end of this phase, we were successfully able to test each of the microservices from respective postman,GraphQL without any local setup requirement.
