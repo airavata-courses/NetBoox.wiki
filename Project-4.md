@@ -43,7 +43,7 @@ Kafka is used for communicating between the user profile and manage subscription
 Docker is primarily used to containerize our microservices. For each of the microservice, we created a container image using a Dockerfile and pushed them to public docker hub repositories. These are in turn used to create deployment in Kubernetes. Currently, for each Kubernetes cluster(IU and TACC), we have 6 dedicated worker nodes for Python, Flask, Fronted, Kafka-Broker and 2 workers for Java jersey connected to a master Kubernetes node. 
 
 * Deployment:
-We created .yaml files for deployment. We labeled our worker nodes and used those labels to deploy our microservices on a dedicated worker node for that microservice(instead of deploying on all nodes). In our deployment(.yaml) files, we select a node on which Kubernetes should deploy, we chose to have 3 replicas/pods for each microservice, a rolling update strategy, a label for the deployment and container port on which the microservices are listening. 
+We created .yaml files for deployment. We labeled our worker nodes and used those labels to deploy our microservices on a dedicated worker node for that microservice(instead of deploying on all nodes). In our deployment(.yaml) files, we select a node on which Kubernetes should deploy, a docker image to be used for the deployment, number of replicas/pods for each microservice, a rolling update strategy, a label for the deployment and container port on which the microservices are listening. 
 
 * Services:
 We created services to expose our microservices running on containers inside of a Kubernetes cluster to the public(the internet). We have a Kubernetes service for each microservice, that exposes the port number on the Kubernetes cluster and map the exposed port number to a port in a container. In our service files, we select a deployment(using labels) that should be used to serve any request landing on the exposed port, we defined the exposed port and the target port inside the container to which the request should be redirected.
@@ -66,7 +66,17 @@ When a request is received by the Kubernetes cluster on an exposed port, the Kub
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/zookeeper%20TACC%20cloud.png)
 
-## Implementation  
+## CI/CD
+We used Jenkins as our CI/CD tool. It is hosted on our build server. We have a different Jenkins job for different microservices, we choose this strategy as we do not want to redeploy a microservice if no changes have been made to it. This also ensures that even if one part of the build fails, it doesn't affect other microservice builds. When a user commits on the GitHub, a webhook is sent on our build server where Jenkins is hosted. Jenkins initiate a build for a microservice on which changes have been made. In our build process -
+* It first pulls latest changes from the git repository.
+* Builds a docker image based on the new changes.  
+(Note that we have a Dockerfile and a .yaml file on our repository, so any changes in them will also be handled by Jenkins.)
+* Pushes the docker image on the docker hub with two tags - Jenkins-build-number and latest.
+(Note that this way we have a copy of Docker images from all our previous builds and can roll back if needed.)
+* After the latest image has been pushed, it remotely invokes the deployment on the Kubernetes cluster.
+* In Kubernetes deployment, it pulls the image with the latest tag and create pods and deploy them on the dedicated worker node.
+* It then creates a new Kubernetes service in order to expose the deployment to the internet.
+* At this point, Jenkins checks if the build was successful and is stable. If yes, it initiates the deployment on the TACC cloud.
 
 ### Messaging
 Kafka is an integral messaging tool used in our system. And we implemented Kafka-clients in python and NodeJS to work with our respective services. Kafka is dependent on Zookeeper which we also used for service discovery. In the current architecuture, kafka and zookeeper are deployed on one server, where zookeeper primarily does service discovery for kubernetes cluster deployed on multi-cloud and kafka serves as common mesaage-broker for all kubernetes clusters. The reasons we came up with this architecture is to maintain consistency in data produced and consumed by services as wells as extra resources for kafka-broker might be required if it has to be deployed on kubernetes, which is now avoided. 
