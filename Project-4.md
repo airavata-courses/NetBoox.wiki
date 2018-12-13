@@ -23,8 +23,10 @@ The frontend service basically connects all the other microservices user profile
 * Email Service:
 The Email service sends an email when a user subscription starts and ends. This communicates directly with Kafka message broker on appropriate topics.
 
+## Multi-Cloud Deployment
+We have our application replicated on two clouds. We have two Kubernetes clusters - one is deployed on the IU cloud and the other one on the TACC Cloud - which are an exact replica of each other. When a user hits a service from the frontend, the request gets redirected to either a Kubernetes cluster in IU cloud or TACC cloud. We achieved this by keeping the Zookeeper in between. Zookeeper has a registry for services in both IU and TACC cloud, it redirects the request randomly to any one of the Kubernetes clusters. When a request reaches a Kubernetes cluster, it gets handled appropriately by Kubernetes.  
  
-## Jetstream Architecture 
+### Jetstream Architecture 
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/final%20jetstream%20architecture.png)
 
@@ -54,9 +56,6 @@ We created services to expose our microservices running on containers inside of 
 Using the nginx-ingress controller, we configured a proxy for our Kubernetes cluster. Any request hitting the proxy is redirected to a Kuberentes service in our cluster, making all services accessible from a single proxy endpoint. It also does the service load balancing based on the request path. If the path is not present, the request gets redirected to a default back-end. Since we don't have a domain name, we couldn't configure it to redirect requests based on domain and sub-domains. 
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/Nginx_controller_status.png)
-
-## Multi-Cloud Deployment
-We have our application replicated on two clouds. We have two Kubernetes clusters - one is deployed on the IU cloud and the other one on the TACC Cloud - which are an exact replica of each other. When a user hits a service from the frontend, the request gets redirected to either a Kubernetes cluster in IU cloud or TACC cloud. We achieved this by keeping the Zookeeper in between. Zookeeper has a registry for services in both IU and TACC cloud, it redirects the request randomly to any one of the Kubernetes clusters. When a request reaches a Kubernetes cluster, it gets handled appropriately by Kubernetes.  
 
 ## Multi-level Service Discovery
 We have multi-level discovery in our application. Firstly, when a microservice is deployed, it gets the public IP address of the host on which it is deployed and makes an entry in the Zookeeper(on an ephemeral node). The entry in Zookeeper contains relevant information about a service like its UUID, name, IP address, port number, service version, registration time, payload etc. Zookeeper contains multiple copies(IU and TACC) of a single service, it randomly selects an available service and returns its information.    
