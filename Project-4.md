@@ -142,7 +142,7 @@ In phase 1, we brainstormed on project Idea, came up with design architecture an
 ### Phase 2
 #### Achievements
 * Designed the Jetstream API Architecture.
-* Configured Jetstream cloud - private network, instances, security groups, keys, floating IPs.
+* Configured Jetstream cloud - private network, security groups, keys, floating IPs and created instances.
 * Evolved CI/CD to setup prod environment and deploy the application on a bare metal host.
 * Implemented Service Registry and Discovery using Zookeeper.
 * Implemented message queues using Kafka.
