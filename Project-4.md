@@ -184,18 +184,18 @@ Commit on jersey_service, 8-microservice-flask, 5-Microservice-in-Node-JS to ini
 
 * IU:  
 
-http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBooks
-http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b
-http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthors
-http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea
+http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBooks  
+http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b  
+http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthors  
+http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea  
 
 
 * TACC:  
 
-http://129.114.104.238:30003/Netbux_Microservice/netbux/books/getBooks
-http://129.114.104.238:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b
-http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthors
-http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea
+http://129.114.104.238:30003/Netbux_Microservice/netbux/books/getBooks  
+http://129.114.104.238:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b  
+http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthors  
+http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea  
 
 #### NodeJs:
 
