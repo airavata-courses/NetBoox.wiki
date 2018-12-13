@@ -166,7 +166,7 @@ In this phase, we explored different tools and techniques to profile distributed
 * Deployed the application on a Kubernetes Cluster.
 * Multi-cloud(IU and TACC) deployment.
 * High availability.
-* Fault Tolerance:
+* Fault Tolerance.
 * Load Balancing.
 * Proxy.
 * Scalability.   
