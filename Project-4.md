@@ -172,8 +172,92 @@ In this phase, we explored different tools and techniques to profile distributed
 * Scalability.   
 
 We updated the entire system architecture with Kubernetes and Docker. Now, each of the microservices is containerized and push to docker hub. Using kubernetes, the entire system is highly scalable and load-balanced compared to our previous verison of the system. The test results for throughput and load-balance are provided above. Along with that, we  successfully deployed kubernetes cluster on IU JetStream and TACC Cloud, achieving multi-cloud architecture. With  zookeeper service discovery, we are able to route traffic to one of the kubernetes cluster which in turn makes our Netboox platform highly available even if the an entire cloud is taken down.
-	
-	
+
+## Steps to test our system
+
+Jenkins URL -
+http://149.165.170.200:8080/
+
+Commit on jersey_service, 8-microservice-flask, 5-Microservice-in-Node-JS to initiate build for that particular service.
+
+Links to test Jersey services -  
+* IU:  
+```
+[http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBooks](http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBooks)
+[http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b](http://149.165.170.107:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b)
+[http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthors](http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthors)
+[http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea](http://149.165.170.107:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea)
+```
+
+* TACC:  
+```
+http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthors
+http://129.114.104.238:30003/Netbux_Microservice/netbux/books/getBooks
+http://129.114.104.238:30003/Netbux_Microservice/netbux/authors/getAuthorById/5bce308c26cda927f84754ea
+http://129.114.104.238:30003/Netbux_Microservice/netbux/books/getBookById/5bce2a0ceb701011b6151a7b
+```
+
+NodeJs:
+IU:
+http://149.165.170.107:30001/graphql
+
+TACC:
+http://129.114.104.108:30001/graphql
+
+Then execute the below queries seperately.
+
+```
+  mutation{
+	addUserProfile (firstName: "Abc", lastName: "Xyz", email: "abc@example.com", password: "abc$#@123"
+    phone: "+19999999999", subscriptionValid: true, subscriptionEnds: "September 13, 2018") {
+    id
+    firstName
+    lastName
+    phone
+    email
+    subscriptionValid
+    subscriptionEnds
+    readList
+    errorMsg
+  }
+}
+```
+
+```
+mutation{
+	updateUserProfile (id:"5b9f2b8bea3ba19f64317a1b", firstName: "Pqr", email: "pqr@example.com") {
+    id
+    firstName
+    lastName
+    phone
+    email
+    subscriptionValid
+    subscriptionEnds
+    readList
+    errorMsg
+  }
+}
+```
+
+```
+{
+  getAllUserProfiles{
+    id
+    firstName
+    phone
+    email
+  }
+}
+```
+
+```
+{
+  getUserProfile (subscriptionValid:true){
+    id
+    email
+  }
+}  
+```  
  
 
 
