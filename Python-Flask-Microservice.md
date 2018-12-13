@@ -17,31 +17,31 @@
 
 ### Querying the Micro Service
 
-There are two-ways to test this microservice. 
+There are two-ways to test this microservice. Below URL is for the IU cloud. If you want to hit the TACC cluster change the address to `http://129.114.104.113:30002/` 
 
 * Using Postman: you can run the following POST/GET Requests
 
     ```
     Type:         POST
     Content-Type: JSON(application/json)
-    URL:          http://127.0.0.1:5000/manage_subscription/addUser
+    URL:          http://149.165.170.107:30002/manage_subscription/addUser
     BODY:         {"firstname": "keerthi", "lastname": "naredla", 
                "email" : "knaredla@iu.edu","phone": 8123189999,"subscriptionValid":"True"}
     ```
 
     ```
     Type:         GET
-    URL:          http://127.0.0.1:5000/manage_subscription/findOneUser/knaredla@iu.edu
+    URL:          http://149.165.170.107:30002/manage_subscription/findOneUser/knaredla@iu.edu
     ```
 
     ```
     Type:         GET
-    URL:          http://127.0.0.1:5000/manage_subscription/findAllUsers
+    URL:          http://149.165.170.107:30002/manage_subscription/findAllUsers
     ```
 
     ```
     Type:         DELETE
-    URL:          http://127.0.0.1:5000/manage_subscription/deleteUser/knaredla@iu.edu
+    URL:          http://149.165.170.107:30002/manage_subscription/deleteUser/knaredla@iu.edu
     ```  
 
 * Using test.py: Follow the above procedure in a new terminal and run test.py file for testing flask-microservice.
