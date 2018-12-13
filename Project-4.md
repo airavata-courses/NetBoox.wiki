@@ -37,7 +37,7 @@ The Email service sends an email when a user subscription starts and ends. This 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/Workflow.png)
 
 ## Message-Broker
-Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription.  Email Service listens to specific topics in Kafka and works accordingly.
+Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription. Email Service listens to specific topics in Kafka and works accordingly.
  
 ## Docker and Kubernetes
 Docker is primarily used to containerize our microservices. For each of the microservice, we created a container image using a Dockerfile and pushed them to public docker hub repositories. These are in turn used to create deployment in Kubernetes. Currently, for each Kubernetes cluster(IU and TACC), we have 6 dedicated worker nodes for Python, Flask, Fronted, Kafka-Broker and 2 workers for Java jersey connected to a master Kubernetes node. 
@@ -48,8 +48,8 @@ We created .yaml files for deployment. We labeled our worker nodes and used thos
 * Services:
 We created services to expose our microservices running on containers inside of a Kubernetes cluster to the public(the internet). We have a Kubernetes service for each microservice, that exposes the port number on the Kubernetes cluster and map the exposed port number to a port in a container. In our service files, we select a deployment(using labels) that should be used to serve any request landing on the exposed port, we defined the exposed port and the target port inside the container to which the request should be redirected.
 
-* Proxy:
-Using the nginx-ingress controller, we created a proxy for our Kubernetes cluster. Any request hitting the proxy is redirected to a Kuberentes service in our cluster based on the path. If the path is not present, the request gets redirected to a default back-end. 
+* Proxy and load balancing:
+Using the nginx-ingress controller, we configured a proxy for our Kubernetes cluster. Any request hitting the proxy is redirected to a Kuberentes service in our cluster, making all services accessible from a single proxy endpoint. It also does the service load balancing based on the request path. If the path is not present, the request gets redirected to a default back-end. Since we don't have a domain name, we couldn't configure it to redirect requests based on domain and sub-domains. 
 
 ## Multi-Cloud Deployment
 We have our application replicated on two clouds. We have two Kubernetes clusters - one is deployed on the IU cloud and the other one on the TACC Cloud - which are an exact replica of each other. When a user hits a service from the frontend, the request gets redirected to either a Kubernetes cluster in IU cloud or TACC cloud. We achieved this by keeping the Zookeeper in between. Zookeeper has a registry for services in both IU and TACC cloud, it redirects the request randomly to any one of the Kubernetes clusters. When a request reaches a Kubernetes cluster, it gets handled appropriately by Kubernetes.  
@@ -94,7 +94,9 @@ Kafka is an integrated messaging tool used in our system. And we implemented Kaf
 * As mentioned in CI/CD portion, Jenkins will take care of new deployment. It is configured to handle any changes in Dockerfile and deployment files as well.
 * Within a few minutes, our application will be scaled without any need to manually touch the Kubernetes cluster.
 
-## Proxy and Load Balancing  
+## Multi-level Load Balancing  
+* Firstly as mentioned above, Zookeeper does the load balancing between IU and TACC clouds choosing any one them randomly.
+* When the request hits the Kubernetes cluster, our Kubernetes service does the load balancing between pods. It chooses any one of the available pods to serve the request. 
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/Nginx_controller_status.png)
 Load Balancing is achieved in two levels. One is through Zookeeper which isn't just for service discovery for Multi-cloud deployments but also acts as service orchestration tool. The user-requests traffic is load-balanced between two kubernetes clusters (in our case) in round-robin style. In the second level, we attempted to build nginx-ingress load-balancer for kubernetes as the default load balancing feature works for certain cloud providers such as google cloud platform and AWS. Therefore, when a user try to hit the endpoint of any service, the request is sent to one of the kubernetes cluster where it does the service-discovery, forward the request to appropriate node and then with nginx-ingress the available pod is chosen to handle the request
