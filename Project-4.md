@@ -34,13 +34,6 @@ We have our application replicated on two clouds. We have two Kubernetes cluster
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/Kubernetes%20architecture.png)
 
-## WorkFlow
-
-![](https://github.com/airavata-courses/NetBoox/blob/master/Workflow.png)
-
-## Message-Broker
-Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription. Email Service listens to specific topics in Kafka and works accordingly.
- 
 ## Docker and Kubernetes
 Docker is primarily used to containerize our microservices. For each of the microservice, we created a container image using a Dockerfile and pushed them to public docker hub repositories. These are in turn used to create deployment in Kubernetes. Currently, for each Kubernetes cluster(IU and TACC), we have 6 dedicated worker nodes for Python, Flask, Fronted, Kafka-Broker and 2 workers for Java jersey connected to a master Kubernetes node. 
 
@@ -56,6 +49,13 @@ We created services to expose our microservices running on containers inside of 
 Using the nginx-ingress controller, we configured a proxy for our Kubernetes cluster. Any request hitting the proxy is redirected to a Kuberentes service in our cluster, making all services accessible from a single proxy endpoint. It also does the service load balancing based on the request path. If the path is not present, the request gets redirected to a default back-end. Since we don't have a domain name, we couldn't configure it to redirect requests based on domain and sub-domains. 
 
 ![](https://github.com/airavata-courses/NetBoox/blob/master/Nginx_controller_status.png)
+
+## Message-Broker
+Kafka is used for communicating between the user profile and manage subscription services. So the user profile is the producer when a new user is created, manage subscription is a consumer and vice-versa when the user cancels a subscription. Email Service listens to specific topics in Kafka and works accordingly. 
+
+## WorkFlow
+
+![](https://github.com/airavata-courses/NetBoox/blob/master/Workflow.png)
 
 ## Multi-level Service Discovery
 We have multi-level discovery in our application. Firstly, when a microservice is deployed, it gets the public IP address of the host on which it is deployed and makes an entry in the Zookeeper(on an ephemeral node). The entry in Zookeeper contains relevant information about a service like its UUID, name, IP address, port number, service version, registration time, payload etc. Zookeeper contains multiple copies(IU and TACC) of a single service, it randomly selects an available service and returns its information.    
