@@ -15,7 +15,7 @@
 * We query the Micro Service using a special type of application provided by GraphQL developers which is called as:  
 
   * __GraphiQL:__  
-    * Fire up your browser and type in the URL as `localhost:4000/graphql`  
+    * Fire up your browser and type in the URL as `http://149.165.170.107:30001/graphql` for IU and `http://129.114.104.108:30001/graphql` for TACC.    
     * This will open up a web page named as GraphiQL. (This is the github project link for [GraphiQL](https://github.com/graphql/graphiql), you can also use the live demo provided to get hands on with it)  
     * You can use any of the below mentioned queries **individually** to perform the testing of the application.  
     * Below mentioned are the queries to be used for testing using GraphiQL:  
